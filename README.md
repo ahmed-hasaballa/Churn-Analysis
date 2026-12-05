@@ -1,41 +1,52 @@
-# Churn-Analysis: -
+# Customer Churn Analysis
 
-Purpose
-This notebook performs exploratory data analysis (EDA), preprocessing, modelling and evaluation for a customer churn dataset.
+Exploratory data analysis of **440,000+ telecom customers** to understand which customer behaviours are linked to churn (customers leaving the company).
 
-Quick facts: -
-Notebook file: churn analysis.ipynb (uploaded).
-Number of cells: 45 (automatically detected).
-Detected Python libraries (sample): pandas, numpy, matplotlib.pyplot, seaborn, sklearn.preprocessing.
-Detected dataset path (from read_csv):
+## Dataset
 
-Requirements: -
-Python 3.8+ recommended (should work with 3.7+).
-Core packages used (install with pip):
+- **Source:** Kaggle customer churn dataset (`customer_churn_dataset-training-master.csv`)
+- **Size:** 440,833 rows × 12 columns
+- **Columns:** Age, Gender, Tenure, Usage Frequency, Support Calls, Payment Delay, Subscription Type, Contract Length, Total Spend, Last Interaction, Churn (target), CustomerID
 
-!pip install pandas numpy matplotlib seaborn scikit-learn joblib
+The CSV file is not included in this repository. Download it from Kaggle and place it next to the notebook.
 
-Setup / Imports: -
-Installs/imports commonly used libraries (pandas, numpy, matplotlib, seaborn, sklearn.*).
-What to check: that imports succeed and the environment has compatible package versions.
+## Tools
 
-Data Loading: -
-The notebook reads the CSV into a DataFrame using pd.read_csv(...) (path detected above).
-What to check: file path, delimiter, encoding. If you get FileNotFoundError, update the path or move the CSV next to the notebook.
+Python · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · Jupyter Notebook
 
-Initial inspection: -
-df.head(), df.shape, df.dtypes, df.describe() and df.info() to inspect columns, types and sample rows.
-What to look for: target column (e.g., Churn), numeric vs categorical columns, unexpectedly high missingness.
+## Workflow
 
-Missing values & duplicates check: -
-Calls like df.isna().sum() and duplicate checks appear in the notebook.
-Typical actions: drop duplicates, impute or drop missing values.
+1. **Data cleaning**
+   - Found and dropped 1 empty row (440,832 rows remain)
+   - Checked duplicates: none found
+   - Dropped `CustomerID`, which carries no analytical value
+   - Checked every numerical column for outliers with box plots
+2. **Exploratory Data Analysis**
+   - **Univariate:** distribution of every numerical and categorical column
+   - **Bivariate:** churn compared across Gender, Subscription Type, Contract Length, and every numerical feature
+   - **Multivariate:** correlation heatmap across all features
+3. **Preprocessing**
+   - Scaled numerical features to [0, 1] with `MinMaxScaler`
+   - Encoded categorical columns with `LabelEncoder`
 
-Exploratory Data Analysis (EDA): -
-Distribution plots, countplots and correlation/heatmap across features.
-What to check: class imbalance for the churn target, strongly correlated features, outliers.
+## Key Findings
 
-Preprocessing: -
-Categorical encoding (e.g. pd.get_dummies, LabelEncoder) and numeric scaling (e.g. StandardScaler, MinMaxScaler) may be used.
-Missing value imputation with fillna or SimpleImputer may be present.
-What to check: ensure target column is excluded from scaling/encoding when appropriate; confirm encoding method for high-cardinality categorical variables.
+- **Subscription types are evenly split:** Standard 149,128 · Premium 148,678 · Basic 143,026
+- **Monthly contracts are the least common:** Annual 177,198 · Quarterly 176,530 · Monthly 87,104
+- **Support Calls** show clear spikes; customers who call support often are a likely churn risk, as frequent calls usually signal dissatisfaction.
+- **Payment Delay** forms separate clusters of on-time and late payers; repeated delays can point to dissatisfaction or financial strain.
+- **Last Interaction:** customers who have not interacted recently are a target for retention campaigns.
+- **Usage Frequency:** low-usage customers may not see value in the service, while high-usage customers are good candidates for upselling.
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+jupyter notebook "churn analysis.ipynb"
+```
+
+Update the `pd.read_csv(...)` path in the notebook to point to where you saved the CSV.
+
+## Author
+
+**Ahmed Samir**, Data Analyst · [LinkedIn](https://www.linkedin.com/in/ahmed-samir-897a92367/)
